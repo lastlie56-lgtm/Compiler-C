@@ -71,7 +71,7 @@ jobs:
       - name: Stage artifact
         run: |
           mkdir -p dist
-          NAME="CoreForge-CPA-$(echo "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-').apk"
+          NAME="CoreForge-CPA-$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-').apk"
           cp android/app/build/outputs/apk/debug/app-debug.apk "dist/$NAME"
           ls -la dist/
 
