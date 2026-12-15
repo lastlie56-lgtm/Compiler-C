@@ -2,7 +2,6 @@
   "appId": "com.coreforge.cpa",
   "appName": "CoreForge CPA",
   "webDir": "app",
-  "bundledWebRuntime": false,
   "backgroundColor": "#0b1220",
   "android": {
     "allowMixedContent": false,
