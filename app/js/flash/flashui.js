@@ -165,20 +165,6 @@ export class FlashPanel {
       read: async () => {
         await new Promise(r => setTimeout(r, 12));
         // echo a valid OK frame for whatever was requested
-        const frame = new Uint8Array(7);
-        frame[0] = 0x7E; frame[1] = 0x04; frame[2] = 1; frame[3] = 0;
-        frame[4] = 0x00; // STATUS.OK
-        frame[6] = 0x7F;
-        const { crc16 } = globalThis.__cfCpaLink || {};
-        const crc = crc16 ? crc16(frame.slice(0, 5)) : 0;
-        frame[5] = (crc >> 8) & 0xFF;
-        frame[5] = crc & 0xFF;
-        // fix: proper crc bytes
-        frame[5] = crc & 0xFF;
-        const hi = (crc >> 8) & 0xFF;
-        frame[5] = crc & 0xFF;
-        frame[6] = 0x7F;
-        // layout: [4]=payload[0]; [5]=crcLo... need crcLo at len+4=5? build manually:
         return this.buildOkFrame();
       }
     };
