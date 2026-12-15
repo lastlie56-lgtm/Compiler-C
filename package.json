@@ -1,0 +1,22 @@
+{
+  "name": "coreforge-cpa",
+  "version": "1.0.0",
+  "description": "CoreForge CPA — free offline-first compiler, simulator, flasher and learning studio for microcontrollers. Made by AI.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "AI-generated (see CREDITS.md), published by lastlie56-lgtm",
+  "scripts": {
+    "test": "node tests/run.mjs && node tests/smoke.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "crashcourse": "node tests/run.mjs",
+    "sign-update": "node tools/sign-update.mjs",
+    "serve": "node tools/serve.mjs",
+    "build:apk": "npm ci && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

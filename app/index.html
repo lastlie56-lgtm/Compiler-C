@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="forge-dark" data-density="comfortable">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=yes" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="CoreForge CPA — the free, offline-first all-code compiler and microcontroller studio: compile to .bin, flash over OTG, simulate circuits, translate code, learn, and create. Made by AI." />
+  <meta name="color-scheme" content="dark light" />
+  <title>CoreForge CPA — Offline Microcontroller Studio</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/base.css" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' blob: data:;
+    media-src 'self' blob:;
+    font-src 'self';
+    connect-src 'self';
+    worker-src 'self' blob:;
+    object-src 'none';
+    base-uri 'none';
+    form-action 'none';
+    frame-ancestors 'none';
+  " />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;font-family:sans-serif;">
+      <h1>CoreForge CPA</h1>
+      <p>This app needs JavaScript to run. It executes 100% on your device — enable JavaScript and reload.</p>
+    </div>
+  </noscript>
+
+  <!-- vendored (MIT): fflate — zip/unzip for import/export. See vendor/fflate.LICENSE -->
+  <script src="vendor/fflate.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

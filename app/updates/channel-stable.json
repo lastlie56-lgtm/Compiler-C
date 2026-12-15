@@ -1,0 +1,9 @@
+{
+  "version": "1.1.0",
+  "channel": "stable",
+  "notes": "CoreForge CPA v1.1.0 — example signed update manifest. Adds more lessons, faster simulator, and extra crash-hardening. Legal documents updated to match this release (ToS §11).",
+  "url": "https://github.com/lastlie56-lgtm/Compiler-C/releases",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "publishedAt": "2026-12-15T00:00:00Z",
+  "signature": "-e9mIiWiJC7YqxWYnzKTZNyl1bGE-Ra77bepVUu81IRpH1huARDBRKXDEPAfQ85HLW_N-dDqzWxG5NpkJJov-g"
+}
